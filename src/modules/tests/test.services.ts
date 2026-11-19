@@ -16,6 +16,9 @@ const getTest = async (query: Record<string, unknown>) => {
     if (topicId) {
         where.topicId = topicId as string;
     }
+    if (subjectId) {
+        where.subjectId = subjectId as string;
+    }
 
     if (!topicId && !subjectId) {
         where.AND = [
@@ -26,12 +29,14 @@ const getTest = async (query: Record<string, unknown>) => {
         ];
     }
 
-    if (subjectId && !topicId) {
-        where.subjectId = subjectId as string;
-        where.topicId = null;
-    }
+    // if (subjectId && !topicId) {
+    //     where.subjectId = subjectId as string;
+    //     where.topicId = null;
+    // }
 
-    if (search) {
+    
+
+if (search) {
         where.OR = [
             {
                 name: { contains: search as string, mode: 'insensitive' }
@@ -70,6 +75,10 @@ const getTest = async (query: Record<string, unknown>) => {
     }
     return result
 }
+
+
+
+
 
 const createTest = async (payload: CreateTestInput) => {
 

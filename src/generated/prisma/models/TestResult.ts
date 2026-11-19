@@ -539,14 +539,6 @@ export type TestResultUncheckedUpdateManyWithoutTestNestedInput = {
   deleteMany?: Prisma.TestResultScalarWhereInput | Prisma.TestResultScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type TestResultCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.TestResultCreateWithoutUserInput, Prisma.TestResultUncheckedCreateWithoutUserInput> | Prisma.TestResultCreateWithoutUserInput[] | Prisma.TestResultUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.TestResultCreateOrConnectWithoutUserInput | Prisma.TestResultCreateOrConnectWithoutUserInput[]

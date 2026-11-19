@@ -10,8 +10,8 @@ export const authMiddleware = (allowRoles: string[]) => {
         // console.log("Auth Middleware: Checking access token and roles");
         const accessToken = req.cookies?.accessToken || req.headers?.authorization?.split(" ")[1];
 
-        // console.log("token", accessToken)
-        // console.log("roles", allowRoles)
+        console.log("token", accessToken)
+        console.log("roles", allowRoles)
 
         if (!accessToken) {
             return res.status(401).json(

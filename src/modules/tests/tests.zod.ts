@@ -37,7 +37,7 @@ export const createTestSchema = z.object({
         .optional(),
 
     type: z
-        .enum(["TOPIC", "SUBJECT", "GENERAL"])
+        .enum(["TOPIC", "SUBJECT", "CATEGORY"])
         .optional(),
 
     topicId: z

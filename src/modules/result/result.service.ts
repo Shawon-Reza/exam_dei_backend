@@ -59,10 +59,14 @@ const createResult = async (
         }
         submittedQuestionIds.add(answer.questionId);
     }
-
     let correctAnswers = 0;
     let incorrectAnswers = 0;
     let skippedAnswers = test.testQuestions.length - answers.length;
+
+
+    if (skippedAnswers < 0) {
+        throw new Error("More answers submitted than questions in the test");
+    }
 
     for (const answer of answers as SubmittedAnswer[]) {
         if (answer.selectedAnswer === null) {
@@ -85,16 +89,55 @@ const createResult = async (
     const accuracy =
         totalQuestions === 0 ? 0 : (correctAnswers / totalQuestions) * 100;
 
-    const result = await prisma.testResult.create({
-        data: {
-            testId,
-            userId,
-            totalQuestions,
-            correctAnswers,
-            incorrectAnswers,
-            skippedAnswers,
-            accuracy,
-        },
+
+    // ----------------- Point Calculation Logic -----------------
+
+    let points = correctAnswers;
+
+    // Completion bonus
+    if (skippedAnswers === 0) {
+        points += 5;
+    }
+
+    // Dynamic accuracy bonus based on the question count
+    if (accuracy === 100) {
+        points += totalQuestions * 2;
+    } else if (accuracy >= 90) {
+        points += totalQuestions * 1;
+    } else if (accuracy >= 80) {
+        points += totalQuestions * 0.5;
+    } else if (accuracy >= 50) {
+        points += totalQuestions * 0.25;
+    }
+
+    points = Math.floor(points);
+
+    const pointTransactionPayload = {
+        userId,
+        points,
+        type: "EARNED" as const,
+        reason: "TEST_COMPLETED" as const,
+        description: `Earned ${points} points for completing test ${testId} with accuracy of ${accuracy.toFixed(2)}%`,
+    };
+
+    const result = await prisma.$transaction(async (transaction) => {
+        const createdResult = await transaction.testResult.create({
+            data: {
+                testId,
+                userId,
+                totalQuestions,
+                correctAnswers,
+                incorrectAnswers,
+                skippedAnswers,
+                accuracy,
+            },
+        });
+
+        await transaction.pointTransaction.create({
+            data: pointTransactionPayload,
+        });
+
+        return createdResult;
     });
 
     return {
@@ -105,6 +148,7 @@ const createResult = async (
         incorrectAnswers,
         skippedAnswers,
         accuracy,
+        earnedPoints: points,
     };
 }
 

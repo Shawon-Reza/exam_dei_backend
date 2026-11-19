@@ -21,6 +21,7 @@ model Test {
     totalQuestions Int @default(20)
 
     isActive Boolean    @default(true)
+    
     status   TestStatus @default(PRACTICE)
     type     TestType   @default(TOPIC)
 

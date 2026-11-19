@@ -11,6 +11,18 @@ const getAllSubjects = async () => {
             orderBy: {
                 sortOrder: "asc",
             },
+            include: {
+                _count: {
+                    select: {
+                        tests: true,
+                        questions: true,
+                        pdfs: true,
+                        notes: true,
+                        topics: true,
+
+                    },
+                },
+            },
         }),
         prisma.subject.count(),
     ]);
@@ -52,7 +64,7 @@ const createSubject = async (data: any, file?: any) => {
 
     } catch (error) {
 
-        if(file?.path){
+        if (file?.path) {
             await cloudinaryDeleteByUrl(file.path);
         }
 
@@ -81,15 +93,15 @@ const updateSubjectByID = async (id: string, data: any, file?: any) => {
         if (data.slug) payload['slug'] = data.slug;
         if (data.description) payload['description'] = data.description;
         if (data.sortOrder) payload['sortOrder'] = parseInt(data.sortOrder);
-        if (data.isActive !== undefined) payload['isActive'] = data.isActive=== "true" || data.
-        isActive === true;
+        if (data.isActive !== undefined) payload['isActive'] = data.isActive === "true" || data.
+            isActive === true;
         if (file) payload['icon'] = file.path;
 
         const result = await prisma.subject.update({
             where: {
                 id: id,
             },
-            data:payload
+            data: payload
         });
         console.log("Updated subject result:", result);
 

@@ -7,6 +7,7 @@ import { pdfRouter } from "../pdf/pdf.route";
 import { testsRouter } from "../tests/test.route";
 import { noteRouter } from "../notes/notes.router";
 import { resultRouter } from "../result/result.router";
+import { userRouter } from "../user/user.router";
 
 
 export const indexRoute = Router();
@@ -20,3 +21,4 @@ indexRoute.use("/pdfs", pdfRouter);
 indexRoute.use("/tests", testsRouter);
 indexRoute.use("/notes", noteRouter);
 indexRoute.use("/results", resultRouter);
+indexRoute.use("/user", userRouter);

@@ -227,7 +227,7 @@ export type PointTransactionWhereInput = {
   NOT?: Prisma.PointTransactionWhereInput | Prisma.PointTransactionWhereInput[]
   id?: Prisma.StringFilter<"PointTransaction"> | string
   userId?: Prisma.StringFilter<"PointTransaction"> | string
-  points?: Prisma.IntFilter<"PointTransaction"> | number
+  points?: Prisma.FloatFilter<"PointTransaction"> | number
   type?: Prisma.EnumPointTypeFilter<"PointTransaction"> | $Enums.PointType
   reason?: Prisma.EnumPointReasonFilter<"PointTransaction"> | $Enums.PointReason
   description?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
@@ -252,7 +252,7 @@ export type PointTransactionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PointTransactionWhereInput[]
   NOT?: Prisma.PointTransactionWhereInput | Prisma.PointTransactionWhereInput[]
   userId?: Prisma.StringFilter<"PointTransaction"> | string
-  points?: Prisma.IntFilter<"PointTransaction"> | number
+  points?: Prisma.FloatFilter<"PointTransaction"> | number
   type?: Prisma.EnumPointTypeFilter<"PointTransaction"> | $Enums.PointType
   reason?: Prisma.EnumPointReasonFilter<"PointTransaction"> | $Enums.PointReason
   description?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
@@ -281,7 +281,7 @@ export type PointTransactionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PointTransactionScalarWhereWithAggregatesInput | Prisma.PointTransactionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
   userId?: Prisma.StringWithAggregatesFilter<"PointTransaction"> | string
-  points?: Prisma.IntWithAggregatesFilter<"PointTransaction"> | number
+  points?: Prisma.FloatWithAggregatesFilter<"PointTransaction"> | number
   type?: Prisma.EnumPointTypeWithAggregatesFilter<"PointTransaction"> | $Enums.PointType
   reason?: Prisma.EnumPointReasonWithAggregatesFilter<"PointTransaction"> | $Enums.PointReason
   description?: Prisma.StringNullableWithAggregatesFilter<"PointTransaction"> | string | null
@@ -310,7 +310,7 @@ export type PointTransactionUncheckedCreateInput = {
 
 export type PointTransactionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -321,7 +321,7 @@ export type PointTransactionUpdateInput = {
 export type PointTransactionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,7 +340,7 @@ export type PointTransactionCreateManyInput = {
 
 export type PointTransactionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -350,7 +350,7 @@ export type PointTransactionUpdateManyMutationInput = {
 export type PointTransactionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -405,7 +405,7 @@ export type PointTransactionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type IntFieldUpdateOperationsInput = {
+export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
@@ -513,7 +513,7 @@ export type PointTransactionScalarWhereInput = {
   NOT?: Prisma.PointTransactionScalarWhereInput | Prisma.PointTransactionScalarWhereInput[]
   id?: Prisma.StringFilter<"PointTransaction"> | string
   userId?: Prisma.StringFilter<"PointTransaction"> | string
-  points?: Prisma.IntFilter<"PointTransaction"> | number
+  points?: Prisma.FloatFilter<"PointTransaction"> | number
   type?: Prisma.EnumPointTypeFilter<"PointTransaction"> | $Enums.PointType
   reason?: Prisma.EnumPointReasonFilter<"PointTransaction"> | $Enums.PointReason
   description?: Prisma.StringNullableFilter<"PointTransaction"> | string | null
@@ -531,7 +531,7 @@ export type PointTransactionCreateManyUserInput = {
 
 export type PointTransactionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -540,7 +540,7 @@ export type PointTransactionUpdateWithoutUserInput = {
 
 export type PointTransactionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -549,7 +549,7 @@ export type PointTransactionUncheckedUpdateWithoutUserInput = {
 
 export type PointTransactionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  points?: Prisma.IntFieldUpdateOperationsInput | number
+  points?: Prisma.FloatFieldUpdateOperationsInput | number
   type?: Prisma.EnumPointTypeFieldUpdateOperationsInput | $Enums.PointType
   reason?: Prisma.EnumPointReasonFieldUpdateOperationsInput | $Enums.PointReason
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1051,7 +1051,7 @@ export interface Prisma__PointTransactionClient<T, Null = never, ExtArgs extends
 export interface PointTransactionFieldRefs {
   readonly id: Prisma.FieldRef<"PointTransaction", 'String'>
   readonly userId: Prisma.FieldRef<"PointTransaction", 'String'>
-  readonly points: Prisma.FieldRef<"PointTransaction", 'Int'>
+  readonly points: Prisma.FieldRef<"PointTransaction", 'Float'>
   readonly type: Prisma.FieldRef<"PointTransaction", 'PointType'>
   readonly reason: Prisma.FieldRef<"PointTransaction", 'PointReason'>
   readonly description: Prisma.FieldRef<"PointTransaction", 'String'>

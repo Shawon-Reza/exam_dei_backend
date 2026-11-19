@@ -7,14 +7,9 @@ enum PointType {
 }
 
 enum PointReason {
-    CORRECT_ANSWER
     TEST_COMPLETED
-    NO_SKIPPED_ANSWERS
-    ACCURACY_BONUS
     DAILY_LOGIN
     DAILY_GOAL_COMPLETED
-    NOTE_COMPLETED
-    TOPIC_COMPLETED
     SUBJECT_COMPLETED
     STUDY_STREAK
     PROFILE_COMPLETED
@@ -28,7 +23,7 @@ model PointTransaction {
     userId String
     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    points Int
+    points Float
     type   PointType
     reason PointReason
 

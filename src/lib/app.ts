@@ -23,7 +23,7 @@ app.set('views', path.resolve(process.cwd(), 'src/email_templates'));
 
 app.use(express.json(
     {
-        limit: '200kb',
+        limit: '500kb',
     }
 ));
 app.use(cors({

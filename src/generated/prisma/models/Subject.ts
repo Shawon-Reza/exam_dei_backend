@@ -534,6 +534,14 @@ export type SubjectUpdateOneRequiredWithoutPdfsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubjectUpdateToOneWithWhereWithoutPdfsInput, Prisma.SubjectUpdateWithoutPdfsInput>, Prisma.SubjectUncheckedUpdateWithoutPdfsInput>
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type SubjectCreateNestedOneWithoutTopicsInput = {
   create?: Prisma.XOR<Prisma.SubjectCreateWithoutTopicsInput, Prisma.SubjectUncheckedCreateWithoutTopicsInput>
   connectOrCreate?: Prisma.SubjectCreateOrConnectWithoutTopicsInput
