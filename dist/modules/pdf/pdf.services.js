@@ -1,0 +1,142 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { prisma } from "../../lib/prisma";
+const getPdfCatalog = async ({ search, subjectId, page, limit }) => {
+    const normalizedSearch = search.trim();
+    const where = {
+        isActive: true,
+        ...(subjectId ? { subjectId } : {}),
+        ...(normalizedSearch
+            ? {
+                OR: [
+                    { name: { contains: normalizedSearch, mode: "insensitive" } },
+                    { banglaName: { contains: normalizedSearch, mode: "insensitive" } },
+                    { description: { contains: normalizedSearch, mode: "insensitive" } },
+                    { subject: { is: { name: { contains: normalizedSearch, mode: "insensitive" } } } },
+                    { subject: { is: { banglaName: { contains: normalizedSearch, mode: "insensitive" } } } },
+                    { topic: { is: { name: { contains: normalizedSearch, mode: "insensitive" } } } },
+                    { topic: { is: { banglaName: { contains: normalizedSearch, mode: "insensitive" } } } },
+                ],
+            }
+            : {}),
+    };
+    const [pdfs, totalCount, subjects] = await Promise.all([
+        prisma.pdf.findMany({
+            where,
+            select: {
+                id: true,
+                name: true,
+                banglaName: true,
+                description: true,
+                url: true,
+                topicId: true,
+                subjectId: true,
+                updatedAt: true,
+                topic: {
+                    select: {
+                        name: true,
+                        banglaName: true,
+                        slug: true,
+                    },
+                },
+                subject: {
+                    select: {
+                        name: true,
+                        banglaName: true,
+                    },
+                },
+            },
+            orderBy: [
+                { updatedAt: "desc" },
+                { name: "asc" },
+            ],
+            skip: (page - 1) * limit,
+            take: limit,
+        }),
+        prisma.pdf.count({ where }),
+        prisma.subject.findMany({
+            where: {
+                pdfs: {
+                    some: {
+                        isActive: true,
+                    },
+                },
+            },
+            select: {
+                id: true,
+                name: true,
+                banglaName: true,
+            },
+            orderBy: {
+                sortOrder: "asc",
+            },
+        }),
+    ]);
+    return {
+        pdfs: pdfs.map((pdf) => ({
+            ...pdf,
+            title: pdf.banglaName?.trim() || pdf.name,
+            topicName: pdf.topic.banglaName?.trim() || pdf.topic.name,
+            subjectName: pdf.subject.banglaName?.trim() || pdf.subject.name,
+        })),
+        subjects: subjects.map((subject) => ({
+            id: subject.id,
+            name: subject.banglaName?.trim() || subject.name,
+        })),
+        pagination: {
+            page,
+            limit,
+            totalCount,
+            totalPages: Math.ceil(totalCount / limit),
+        },
+    };
+};
+const getpdfs = async (query) => {
+    const { topicId } = query;
+    console.log(topicId);
+    const topicExistance = await prisma.topic.findUnique({
+        where: {
+            id: topicId
+        }
+    });
+    console.log(topicExistance);
+    if (!topicExistance) {
+        throw new Error("Topic not found!");
+    }
+    const [result, count] = await prisma.$transaction([
+        prisma.pdf.findMany({
+            where: {
+                topicId
+            }
+        }),
+        prisma.pdf.count({
+            where: {
+                topicId
+            }
+        })
+    ]);
+    return {
+        result,
+        count
+    };
+};
+const addPdf = async (payload) => {
+    const result = await prisma.pdf.create({
+        data: payload
+    });
+    return result;
+};
+const deletePdfById = async (id) => {
+    const result = await prisma.pdf.delete({
+        where: {
+            id
+        }
+    });
+    return result;
+};
+export const pdfService = {
+    getPdfCatalog,
+    getpdfs,
+    addPdf,
+    deletePdfById,
+};
+//# sourceMappingURL=pdf.services.js.map

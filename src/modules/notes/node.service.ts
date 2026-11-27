@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { prisma } from "../../lib/prisma"
 
-
-
 const getNote = async (topicID: string) => {
     const result = await prisma.note.findFirst({
         where: {

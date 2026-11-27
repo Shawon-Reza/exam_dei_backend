@@ -8,7 +8,7 @@ model Note {
     content     Json
     textContent String
 
-    topic   Topic   @relation(fields: [topicId], references: [id])
+    topic   Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
     subject Subject @relation(fields: [subjectId], references: [id])
 
 

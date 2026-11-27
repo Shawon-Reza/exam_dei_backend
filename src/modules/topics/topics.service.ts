@@ -162,11 +162,23 @@ const updateTopicById = async (id: string, payload: any, file: Express.Multer.Fi
     }
 }
 const deleteTopicById = async (id: string) => {
-    const result = await prisma.topic.delete({
-        where: {
-            id
-        }
+    const result = await prisma.$transaction(async (transaction) => {
+        await transaction.note.deleteMany({
+            where: {
+                topicId: id,
+            },
+        });
+
+        return transaction.topic.delete({
+            where: {
+                id,
+            },
+        });
+    }, {
+        maxWait: 15_000,
+        timeout: 15_000,
     })
+
     return result
 }
 

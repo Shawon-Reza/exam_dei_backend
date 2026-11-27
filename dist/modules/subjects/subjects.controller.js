@@ -1,0 +1,61 @@
+import { catchAsyncError } from "../../Errors/catchAsyncError";
+import { subjectService } from "./subjects.service";
+const getAllSubjects = catchAsyncError(async (Request, res) => {
+    const result = await subjectService.getAllSubjects();
+    res.status(200).json({
+        status_code: 200,
+        success: true,
+        message: "Subjects retrieved successfully",
+        data: result
+    });
+});
+const createSubject = catchAsyncError(async (req, res) => {
+    const result = await subjectService.createSubject(req.body, req.file);
+    res.status(201).json({
+        status_code: 201,
+        success: true,
+        message: "Subject created successfully",
+        data: result
+    });
+});
+const updateSubjectByID = catchAsyncError(async (req, res) => {
+    const { id } = req.params;
+    console.log("Updated subject:", req.body);
+    const result = await subjectService.updateSubjectByID(id, req.body, req.file);
+    res.status(200).json({
+        status_code: 200,
+        success: true,
+        message: "Subject updated successfully",
+        data: result
+    });
+});
+const deleteSubjectByID = catchAsyncError(async (req, res) => {
+    const { id } = req.params;
+    const result = await subjectService.deleteSubjectByID(id);
+    res.status(200).json({
+        status_code: 200,
+        success: true,
+        message: "Subject deleted successfully",
+        data: result
+    });
+});
+const subjectStatusbyID = catchAsyncError(async (req, res) => {
+    const { id } = req.params;
+    const { status } = req.query;
+    const statueBoolean = status === "true" ? true : false;
+    const result = await subjectService.subjectStatusbyID(id, statueBoolean);
+    res.status(200).json({
+        status_code: 200,
+        success: true,
+        message: "Subject status updated successfully",
+        data: result
+    });
+});
+export const subjectController = {
+    getAllSubjects,
+    createSubject,
+    updateSubjectByID,
+    deleteSubjectByID,
+    subjectStatusbyID
+};
+//# sourceMappingURL=subjects.controller.js.map

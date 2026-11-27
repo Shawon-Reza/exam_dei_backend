@@ -2,7 +2,6 @@ import { Request, Response } from "express"
 import { catchAsyncError } from "../../Errors/catchAsyncError"
 import { noteService } from "./node.service"
 
-
 const getNote = catchAsyncError(async (req: Request, res: Response) => {
     const { topicID } = req.query
 

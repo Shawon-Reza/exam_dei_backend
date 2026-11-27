@@ -1,0 +1,1 @@
+{"version":3,"file":"notFoundMiddleware.js","sourceRoot":"","sources":["../../src/middlewares/notFoundMiddleware.ts"],"names":[],"mappings":"AAIA,MAAM,CAAC,MAAM,kBAAkB,GAAG,CAAC,GAAW,EAAE,GAAY,EAAE,IAAiB,EAAE,EAAE;IAE/E,GAAG,CAAC,MAAM,CAAC,GAAG,CAAC,CAAC,IAAI,CAAC;QACjB,OAAO,EAAE,KAAK;QACd,MAAM,EAAE,GAAG;QACX,OAAO,EAAE,qBAAqB,GAAG,CAAC,WAAW,gCAAgC;KAChF,CAAC,CAAA;AACN,CAAC,CAAA"}

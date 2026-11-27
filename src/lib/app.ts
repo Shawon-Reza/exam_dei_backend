@@ -26,6 +26,7 @@ app.use(express.json(
         limit: '500kb',
     }
 ));
+
 app.use(cors({
     origin: [
         "http://localhost:3000",
@@ -35,11 +36,9 @@ app.use(cors({
     ],
     credentials: true,
 }));
+
 app.use(cookieParser());
-
 app.use(express.urlencoded({ extended: true }));
-
-
 app.all('/api/auth/{*any}', toNodeHandler(auth));
 
 

@@ -1,5 +1,25 @@
 import { catchAsyncError } from "../../Errors/catchAsyncError"
 import { pdfService } from "./pdf.services";
+import { z } from "zod";
+
+const pdfCatalogQuerySchema = z.object({
+    search: z.string().trim().max(200).default(""),
+    subjectId: z.string().trim().max(100).default(""),
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(48).default(12),
+});
+
+const getPdfCatalog = catchAsyncError(async (req, res) => {
+    const query = pdfCatalogQuerySchema.parse(req.query);
+    const result = await pdfService.getPdfCatalog(query);
+
+    res.status(200).json({
+        success: true,
+        statusCode: 200,
+        message: "PDF catalog fetched successfully",
+        data: result,
+    });
+});
 
 const getpdfs = catchAsyncError(async (req, res) => {
 
@@ -34,6 +54,7 @@ const deletePdfById = catchAsyncError(async (req, res) => {
 
 
 export const pdfcontroller = {
+    getPdfCatalog,
     getpdfs,
     addPdf,
     deletePdfById,

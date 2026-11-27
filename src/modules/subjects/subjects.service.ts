@@ -2,6 +2,8 @@
 import { cloudinaryDeleteByUrl } from "../../config/multer";
 import { slugify } from "../../config/slugify";
 import { prisma } from "../../lib/prisma";
+import status from "http-status";
+import { AppError } from "../../Errors/AppError";
 
 
 
@@ -117,16 +119,30 @@ const updateSubjectByID = async (id: string, data: any, file?: any) => {
 }
 
 const deleteSubjectByID = async (id: string) => {
-
-
-    const existance = await prisma.subject.findUnique({
+    const subject = await prisma.subject.findUnique({
         where: {
             id: id,
         },
+        select: {
+            icon: true,
+            _count: {
+                select: {
+                    topics: true,
+                },
+            },
+        },
     });
 
-    if (existance?.icon) {
-        await cloudinaryDeleteByUrl(existance.icon);
+    if (subject && subject._count.topics > 0) {
+        throw new AppError(
+            status.CONFLICT,
+            "Cannot delete a subject that still has topics. Delete all topics first.",
+            "SUBJECT_HAS_TOPICS",
+        );
+    }
+
+    if (subject?.icon) {
+        await cloudinaryDeleteByUrl(subject.icon);
     }
 
     const result = await prisma.subject.delete({
