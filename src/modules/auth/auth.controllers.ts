@@ -143,7 +143,7 @@ const googleLoginSuccess = catchAsyncError(
             return res.redirect(loginUrl.toString());
         }
 
-        const result = authServices.googleSignInSuccess(session.user);
+        const result = await authServices.googleSignInSuccess(session.user);
 
         tokenUtils.setAccessTokenCookie(res, "accessToken", result.accessToken);
         tokenUtils.setRefreshTokenCookie(res, "refreshToken", result.refreshToken);

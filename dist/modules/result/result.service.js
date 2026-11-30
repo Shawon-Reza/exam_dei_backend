@@ -1,4 +1,6 @@
 import { prisma } from "../../lib/prisma";
+import { NotificationCategory } from "../../generated/prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 const createResult = async (resultData, userId) => {
     const testId = typeof resultData.testId === "string" ? resultData.testId : "";
     const answers = resultData.answers;
@@ -102,6 +104,15 @@ const createResult = async (resultData, userId) => {
         });
         await transaction.pointTransaction.create({
             data: pointTransactionPayload,
+        });
+        const testLink = test.subjectId
+            ? `/exams/${test.subjectId}?testID=${encodeURIComponent(test.id)}`
+            : `/exams?testID=${encodeURIComponent(test.id)}`;
+        await notificationsService.createForUser(transaction, userId, {
+            category: NotificationCategory.TEST_COMPLETED,
+            title: "পরীক্ষা সম্পন্ন হয়েছে!",
+            message: `আপনি ${test.name} পরীক্ষা সম্পন্ন করে ${points} পয়েন্ট অর্জন করেছেন।`,
+            link: testLink,
         });
         return createdResult;
     });

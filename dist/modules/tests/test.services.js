@@ -1,4 +1,6 @@
 import { prisma } from "../../lib/prisma";
+import { NotificationCategory } from "../../generated/prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 const getTest = async (query) => {
     const { topicId, subjectId, status, search } = query;
     console.log("id", topicId, subjectId, status, search);
@@ -57,19 +59,33 @@ const getTest = async (query) => {
 };
 const createTest = async (payload) => {
     console.log("payload from createTest", payload);
-    const result = await prisma.test.create({
-        data: {
-            name: payload.name,
-            slug: payload.slug,
-            description: payload.description,
-            duration: payload.duration,
-            totalQuestions: payload.totalQuestions,
-            isActive: payload.isActive,
-            status: payload.status,
-            type: payload.type,
-            topicId: payload.topicId,
-            subjectId: payload.subjectId
+    const result = await prisma.$transaction(async (transaction) => {
+        const test = await transaction.test.create({
+            data: {
+                name: payload.name,
+                slug: payload.slug,
+                description: payload.description,
+                duration: payload.duration,
+                totalQuestions: payload.totalQuestions,
+                isActive: payload.isActive,
+                status: payload.status,
+                type: payload.type,
+                topicId: payload.topicId,
+                subjectId: payload.subjectId
+            }
+        });
+        if (test.isActive) {
+            const link = test.subjectId
+                ? `/exams/${test.subjectId}?testID=${encodeURIComponent(test.id)}`
+                : `/exams?testID=${encodeURIComponent(test.id)}`;
+            await notificationsService.broadcast({
+                category: NotificationCategory.NEW_TEST,
+                title: "নতুন পরীক্ষা যোগ হয়েছে",
+                message: `${test.name} পরীক্ষা দিয়ে আপনার প্রস্তুতি যাচাই করুন।`,
+                link,
+            }, transaction);
         }
+        return test;
     });
     return result;
 };

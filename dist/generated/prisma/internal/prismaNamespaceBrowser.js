@@ -40,6 +40,8 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     Question: 'Question',
+    UserNotification: 'UserNotification',
+    NotificationPreference: 'NotificationPreference',
     Pdf: 'Pdf',
     PointTransaction: 'PointTransaction',
     Subject: 'Subject',
@@ -73,6 +75,29 @@ export const QuestionScalarFieldEnum = {
     subjectId: 'subjectId',
     topicId: 'topicId',
     testId: 'testId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const UserNotificationScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    category: 'category',
+    title: 'title',
+    message: 'message',
+    link: 'link',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+};
+export const NotificationPreferenceScalarFieldEnum = {
+    userId: 'userId',
+    testCompleted: 'testCompleted',
+    newSubject: 'newSubject',
+    newTopic: 'newTopic',
+    newTest: 'newTest',
+    newPdf: 'newPdf',
+    welcome: 'welcome',
+    welcomeBack: 'welcomeBack',
+    adminCustom: 'adminCustom',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -171,7 +196,9 @@ export const UserScalarFieldEnum = {
     role: 'role',
     userStatus: 'userStatus',
     needPasswordChange: 'needPasswordChange',
-    deletedAt: 'deletedAt'
+    deletedAt: 'deletedAt',
+    lastLoginAt: 'lastLoginAt',
+    welcomeNotificationSentAt: 'welcomeNotificationSentAt'
 };
 export const SessionScalarFieldEnum = {
     id: 'id',

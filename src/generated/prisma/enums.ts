@@ -9,6 +9,20 @@
 * 🟢 You can import this file directly.
 */
 
+export const NotificationCategory = {
+  TEST_COMPLETED: 'TEST_COMPLETED',
+  NEW_SUBJECT: 'NEW_SUBJECT',
+  NEW_TOPIC: 'NEW_TOPIC',
+  NEW_TEST: 'NEW_TEST',
+  NEW_PDF: 'NEW_PDF',
+  WELCOME: 'WELCOME',
+  WELCOME_BACK: 'WELCOME_BACK',
+  ADMIN_CUSTOM: 'ADMIN_CUSTOM'
+} as const
+
+export type NotificationCategory = (typeof NotificationCategory)[keyof typeof NotificationCategory]
+
+
 export const PointType = {
   EARNED: 'EARNED',
   SPENT: 'SPENT',

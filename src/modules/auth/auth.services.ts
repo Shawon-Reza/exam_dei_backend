@@ -7,6 +7,7 @@ import { prisma } from "../../lib/prisma";
  
  
 import { tokenUtils } from "../../utils/tokens";
+import { notificationsService } from "../notifications/notifications.service";
  
 
 type AuthUser = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>["user"];
@@ -34,6 +35,8 @@ const emailLogin = async (payload: Record<string, unknown>) => {
             callbackURL: callbackURL as string || env.FRONTEND_URL,
         },
     });
+
+    await notificationsService.recordLogin(result.user.id);
 
     console.log(result)
 
@@ -81,6 +84,8 @@ const emailRegister = async (payload: Record<string, unknown>) => {
         },
     });
 
+    await notificationsService.recordRegistration(data.user.id);
+
     return data;
 }
 const logout = async (betterAuthSessionToken: string) => {
@@ -106,6 +111,8 @@ const emailOTPVerification = async (payload: Record<string, unknown>) => {
         },
     });
 
+    await notificationsService.recordLogin(result.user.id);
+
     // --------------------- Access Token and Refresh Token Generation ---------------------
     const accessToken = tokenUtils.createAccessToken({
         userId: result.user.id,
@@ -129,7 +136,8 @@ const emailOTPVerification = async (payload: Record<string, unknown>) => {
 }
 
 
-const googleSignInSuccess = (user: AuthUser) => {
+const googleSignInSuccess = async (user: AuthUser) => {
+    await notificationsService.recordLogin(user.id);
     const tokenPayload = {
         userId: user.id,
         email: user.email,

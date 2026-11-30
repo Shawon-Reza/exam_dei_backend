@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { prisma } from "../../lib/prisma"
 import { Prisma } from "../../generated/prisma/client"
+import { NotificationCategory } from "../../generated/prisma/client"
+import { notificationsService } from "../notifications/notifications.service"
 
 type PdfCatalogFilters = {
     search: string;
@@ -137,8 +139,25 @@ const getpdfs = async (query: any) => {
 }
 
 const addPdf = async (payload: any) => {
-    const result = await prisma.pdf.create({
-        data: payload
+    const result = await prisma.$transaction(async (transaction) => {
+        const pdf = await transaction.pdf.create({
+            data: payload
+        });
+
+        if (pdf.isActive) {
+            const subject = await transaction.subject.findUnique({
+                where: { id: pdf.subjectId },
+                select: { banglaName: true, name: true },
+            });
+            await notificationsService.broadcast({
+                category: NotificationCategory.NEW_PDF,
+                title: "নতুন PDF যোগ হয়েছে",
+                message: `${pdf.banglaName?.trim() || pdf.name}${subject ? ` — ${subject.banglaName?.trim() || subject.name}` : ""} এখন পড়ুন।`,
+                link: `/resources?subjectId=${encodeURIComponent(pdf.subjectId)}#available-pdfs`,
+            }, transaction);
+        }
+
+        return pdf;
     })
     return result
 

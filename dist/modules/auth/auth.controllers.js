@@ -103,7 +103,7 @@ const googleLoginSuccess = catchAsyncError(async (req, res) => {
         loginUrl.searchParams.set("error", "oauth_failed");
         return res.redirect(loginUrl.toString());
     }
-    const result = authServices.googleSignInSuccess(session.user);
+    const result = await authServices.googleSignInSuccess(session.user);
     tokenUtils.setAccessTokenCookie(res, "accessToken", result.accessToken);
     tokenUtils.setRefreshTokenCookie(res, "refreshToken", result.refreshToken);
     return res.redirect(getFrontendUrl(redirectPath));

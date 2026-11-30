@@ -52,6 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Question: 'Question',
+  UserNotification: 'UserNotification',
+  NotificationPreference: 'NotificationPreference',
   Pdf: 'Pdf',
   PointTransaction: 'PointTransaction',
   Subject: 'Subject',
@@ -98,6 +100,37 @@ export const QuestionScalarFieldEnum = {
 } as const
 
 export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
+
+
+export const UserNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  category: 'category',
+  title: 'title',
+  message: 'message',
+  link: 'link',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type UserNotificationScalarFieldEnum = (typeof UserNotificationScalarFieldEnum)[keyof typeof UserNotificationScalarFieldEnum]
+
+
+export const NotificationPreferenceScalarFieldEnum = {
+  userId: 'userId',
+  testCompleted: 'testCompleted',
+  newSubject: 'newSubject',
+  newTopic: 'newTopic',
+  newTest: 'newTest',
+  newPdf: 'newPdf',
+  welcome: 'welcome',
+  welcomeBack: 'welcomeBack',
+  adminCustom: 'adminCustom',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
 
 
 export const PdfScalarFieldEnum = {
@@ -223,7 +256,9 @@ export const UserScalarFieldEnum = {
   role: 'role',
   userStatus: 'userStatus',
   needPasswordChange: 'needPasswordChange',
-  deletedAt: 'deletedAt'
+  deletedAt: 'deletedAt',
+  lastLoginAt: 'lastLoginAt',
+  welcomeNotificationSentAt: 'welcomeNotificationSentAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

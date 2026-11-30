@@ -4,6 +4,8 @@ import { slugify } from "../../config/slugify";
 import { prisma } from "../../lib/prisma";
 import status from "http-status";
 import { AppError } from "../../Errors/AppError";
+import { NotificationCategory } from "../../generated/prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 const getAllSubjects = async () => {
     const [data, count] = await Promise.all([
         prisma.subject.findMany({
@@ -41,16 +43,27 @@ const createSubject = async (data, file) => {
             data.slug = slug;
         }
         const isActive = data.isActive === "true" || data.isActive === true;
-        const result = await prisma.subject.create({
-            data: {
-                name: data.name,
-                banglaName: data.banglaName,
-                slug: data.slug,
-                icon: file ? file.path : null,
-                description: data.description,
-                sortOrder: parseInt(data.sortOrder),
-                isActive: isActive,
-            },
+        const result = await prisma.$transaction(async (transaction) => {
+            const subject = await transaction.subject.create({
+                data: {
+                    name: data.name,
+                    banglaName: data.banglaName,
+                    slug: data.slug,
+                    icon: file ? file.path : null,
+                    description: data.description,
+                    sortOrder: parseInt(data.sortOrder),
+                    isActive,
+                },
+            });
+            if (subject.isActive) {
+                await notificationsService.broadcast({
+                    category: NotificationCategory.NEW_SUBJECT,
+                    title: "নতুন বিষয় যোগ হয়েছে",
+                    message: `${subject.banglaName?.trim() || subject.name} বিষয়ে নতুন প্রস্তুতির উপকরণ দেখুন।`,
+                    link: `/exams/${subject.id}`,
+                }, transaction);
+            }
+            return subject;
         });
         return result;
     }

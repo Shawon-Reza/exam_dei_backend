@@ -9,6 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Question'
+export type * from './models/UserNotification'
+export type * from './models/NotificationPreference'
 export type * from './models/Pdf'
 export type * from './models/PointTransaction'
 export type * from './models/Subject'

@@ -8,6 +8,7 @@ import { testsRouter } from "../tests/test.route";
 import { noteRouter } from "../notes/notes.router";
 import { resultRouter } from "../result/result.router";
 import { userRouter } from "../user/user.router";
+import { notificationsRouter } from "../notifications/notifications.router";
 export const indexRoute = Router();
 indexRoute.use("/auth", authRoutes);
 indexRoute.use("/subjects", subjectsRouter);
@@ -18,4 +19,5 @@ indexRoute.use("/tests", testsRouter);
 indexRoute.use("/notes", noteRouter);
 indexRoute.use("/results", resultRouter);
 indexRoute.use("/user", userRouter);
+indexRoute.use("/notifications", notificationsRouter);
 //# sourceMappingURL=indexRoute.js.map

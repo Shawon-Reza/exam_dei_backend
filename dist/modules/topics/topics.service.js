@@ -2,6 +2,8 @@
 import { cloudinaryDeleteByUrl } from "../../config/multer";
 import { slugify } from "../../config/slugify";
 import { prisma } from "../../lib/prisma";
+import { NotificationCategory } from "../../generated/prisma/client";
+import { notificationsService } from "../notifications/notifications.service";
 const getAllTopics = async (query) => {
     const { search, subjectId } = query;
     console.log("search", search);
@@ -79,18 +81,29 @@ const createTopic = async (payload, file) => {
     }
     const isActive = payload.isActive === "true" ||
         payload.isActive === true;
-    const result = await prisma.topic.create({
-        data: {
-            slug,
-            subjectId: payload.subjectId,
-            name: payload.name,
-            banglaName: payload.banglaName,
-            searchName: payload.searchName,
-            description: payload.description,
-            sortOrder,
-            isActive,
-            icon: file?.path ?? null,
-        },
+    const result = await prisma.$transaction(async (transaction) => {
+        const topic = await transaction.topic.create({
+            data: {
+                slug,
+                subjectId: payload.subjectId,
+                name: payload.name,
+                banglaName: payload.banglaName,
+                searchName: payload.searchName,
+                description: payload.description,
+                sortOrder,
+                isActive,
+                icon: file?.path ?? null,
+            },
+        });
+        if (topic.isActive) {
+            await notificationsService.broadcast({
+                category: NotificationCategory.NEW_TOPIC,
+                title: "নতুন Topic যোগ হয়েছে",
+                message: `${topic.banglaName?.trim() || topic.name} topic-এ পড়াশোনা শুরু করুন।`,
+                link: `/topics/${topic.slug}`,
+            }, transaction);
+        }
+        return topic;
     });
     return result;
 };

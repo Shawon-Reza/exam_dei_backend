@@ -1,0 +1,40 @@
+enum NotificationCategory {
+  TEST_COMPLETED
+  NEW_SUBJECT
+  NEW_TOPIC
+  NEW_TEST
+  NEW_PDF
+  WELCOME
+  WELCOME_BACK
+  ADMIN_CUSTOM
+}
+
+model UserNotification {
+  id        String               @id @default(cuid())
+  userId    String
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  NotificationCategory
+  title     String
+  message   String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime             @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model NotificationPreference {
+  userId         String   @id
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testCompleted  Boolean  @default(true)
+  newSubject     Boolean  @default(true)
+  newTopic       Boolean  @default(true)
+  newTest        Boolean  @default(true)
+  newPdf         Boolean  @default(true)
+  welcome        Boolean  @default(true)
+  welcomeBack    Boolean  @default(true)
+  adminCustom    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

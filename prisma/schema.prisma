@@ -28,6 +28,8 @@ model User {
 
   testResults   TestResult[]
   points         PointTransaction[]
+  notifications UserNotification[]
+  notificationPreference NotificationPreference?
   
 
   role               ROLE @default(USER)
@@ -35,6 +37,8 @@ model User {
   needPasswordChange Boolean @default(false)
   
   deletedAt          DateTime?
+  lastLoginAt        DateTime?
+  welcomeNotificationSentAt DateTime?
 
   @@unique([email])
   @@map("user")

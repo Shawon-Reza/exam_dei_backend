@@ -47,6 +47,16 @@ export { Prisma }
  */
 export type Question = Prisma.QuestionModel
 /**
+ * Model UserNotification
+ * 
+ */
+export type UserNotification = Prisma.UserNotificationModel
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = Prisma.NotificationPreferenceModel
+/**
  * Model Pdf
  * 
  */
